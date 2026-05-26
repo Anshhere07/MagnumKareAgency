@@ -44,6 +44,7 @@ export const clientsData: ClientData[] = [
     services: ['Website', 'Social Media', 'SEO'],
     websiteUrl: 'https://jagmohanlalhospital.in/',
     instagramUrl: 'https://www.instagram.com/jagmohanlalhospital/',
+    isComingSoon: true,
   },
   {
     id: 'varnika-healthcare',

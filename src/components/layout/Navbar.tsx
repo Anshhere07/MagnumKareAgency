@@ -19,10 +19,11 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: 'Software Products', href: '#software' },
-    { name: 'Growth Marketing', href: '#marketing' },
-    { name: 'All Services', href: '/services' },
-    { name: 'Contact Us', href: '#contact' },
+    { name: 'Software Products', href: '/#software' },
+    { name: 'Growth Marketing', href: '/#marketing' },
+    { name: 'Services', href: '/services' },
+    { name: 'Clients', href: '/clients' },
+    { name: 'Contact Us', href: '/#contact' },
   ];
 
   return (
