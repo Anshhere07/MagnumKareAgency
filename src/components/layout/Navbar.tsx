@@ -1,132 +1,269 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { Logo } from '@/components/ui/Logo';
+import { GradientButton } from '@/components/ui/GradientButton';
+import { DesktopMegaMenu } from '@/components/navigation/DesktopMegaMenu';
+import { MobileNavigation } from '@/components/navigation/MobileNavigation';
+import { marketingMegaMenu, technologyMegaMenu } from '@/config/navigation';
+import { ROUTES } from '@/config/routes';
+import { useScrolledPast } from '@/hooks/useScrollPosition';
+import { cn } from '@/lib/utils';
+import type { BusinessDivision } from '@/types';
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const scrolled = useScrolledPast(28);
+
+  const [menuState, setMenuState] = useState<{
+    path: string;
+    division: BusinessDivision | null;
+  }>({ path: pathname, division: null });
+  const [mobileState, setMobileState] = useState<{
+    path: string;
+    open: boolean;
+  }>({ path: pathname, open: false });
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const activeMegaMenu = menuState.path === pathname ? menuState.division : null;
+  const mobileOpen = mobileState.path === pathname ? mobileState.open : false;
+
+  const setActiveMegaMenu = (division: BusinessDivision | null) => {
+    setMenuState({ path: pathname, division });
+  };
+
+  const setMobileOpen = (updater: boolean | ((prev: boolean) => boolean)) => {
+    setMobileState((prev) => {
+      const current = prev.path === pathname ? prev.open : false;
+      const next = typeof updater === 'function' ? updater(current) : updater;
+      return { path: pathname, open: next };
+    });
+  };
+
+  const clearCloseTimeout = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+  };
+
+  const openMegaMenu = (division: BusinessDivision) => {
+    clearCloseTimeout();
+    setActiveMegaMenu(division);
+    router.prefetch(division === 'marketing' ? ROUTES.marketing : ROUTES.technology);
+  };
+
+  const scheduleCloseMegaMenu = () => {
+    clearCloseTimeout();
+    closeTimeoutRef.current = setTimeout(() => {
+      setActiveMegaMenu(null);
+    }, 100);
+  };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuState((prev) => ({ ...prev, division: null }));
+        setMobileState((prev) => ({ ...prev, open: false }));
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      clearCloseTimeout();
+    };
   }, []);
 
-  const navLinks = [
-    { name: 'Software Products', href: '/#software' },
-    { name: 'Growth Marketing', href: '/#marketing' },
-    { name: 'Services', href: '/services' },
-    { name: 'Clients', href: '/clients' },
-    { name: 'Contact Us', href: '/#contact' },
-  ];
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'py-4' : 'py-6'
-      }`}
+      onMouseLeave={scheduleCloseMegaMenu}
+      className={cn(
+        'fixed top-0 left-0 right-0 z-50 transition-colors duration-300',
+        scrolled
+          ? 'bg-[#08091B]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_40px_-14px_rgba(0,0,0,0.75)]'
+          : 'bg-transparent border-b border-white/[0.06]'
+      )}
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6">
+      {/* Signature thin purple-to-cyan top gradient border */}
+      <div
+        aria-hidden="true"
+        className="h-[2.5px] w-full bg-brand-gradient-horizontal"
+      />
+
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 relative">
         <div
-          className={`flex items-center justify-between rounded-2xl px-4 sm:px-6 py-4 transition-all duration-300 ${
-            scrolled
-              ? 'glass-panel bg-white/40 dark:bg-black/40'
-              : 'bg-transparent'
-          }`}
+          className={cn(
+            'flex items-center justify-between transition-[padding] duration-300',
+            scrolled ? 'py-3.5' : 'py-5'
+          )}
         >
-          <Link href="/" className="relative z-10 text-xl sm:text-2xl font-bold tracking-tighter">
-            Magnum<span className="text-gradient">Kare</span>
+          {/* Left: MagnumKare Logo */}
+          <Link
+            href={ROUTES.home}
+            prefetch={true}
+            className="flex items-center gap-3 text-lg sm:text-xl font-bold tracking-tight text-white shrink-0"
+          >
+            <Logo className="w-8 h-8 sm:w-9 sm:h-9" />
+            <span>
+              Magnum<span className="text-brand-gradient">Kare</span>
+            </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <MagneticButton key={link.name}>
-                <Link
-                  href={link.href}
-                  className="text-sm font-medium text-white/80 hover:text-white transition-colors"
-                >
-                  {link.name}
-                </Link>
-              </MagneticButton>
-            ))}
-            <ThemeToggle />
-            <MagneticButton>
+          {/* Center: Minimal Transparent Desktop Navigation */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8">
+            <Link
+              href={ROUTES.home}
+              prefetch={true}
+              onMouseEnter={scheduleCloseMegaMenu}
+              className={cn(
+                'text-sm font-medium tracking-wide transition-colors duration-200',
+                isActive(ROUTES.home) ? 'text-white' : 'text-white/75 hover:text-white'
+              )}
+            >
+              Home
+            </Link>
+
+            {/* Marketing Mega Menu Trigger */}
+            <div
+              onMouseEnter={() => openMegaMenu('marketing')}
+              className="relative flex items-center"
+            >
               <Link
-                href="#contact"
-                className="group relative inline-flex items-center justify-center rounded-full bg-black dark:bg-white px-6 py-2.5 text-sm font-medium text-white dark:text-black transition-transform hover:scale-105"
+                href={ROUTES.marketing}
+                prefetch={true}
+                onFocus={() => openMegaMenu('marketing')}
+                onClick={() => setActiveMegaMenu(null)}
+                aria-expanded={activeMegaMenu === 'marketing'}
+                className={cn(
+                  'inline-flex items-center gap-1.5 text-sm font-medium tracking-wide transition-colors duration-200 py-1',
+                  isActive(ROUTES.marketing) || activeMegaMenu === 'marketing'
+                    ? 'text-white'
+                    : 'text-white/75 hover:text-white'
+                )}
               >
-                <span>Book Strategy Call</span>
-                <div className="absolute inset-0 rounded-full ring-2 ring-black/20 dark:ring-white/20 scale-[1.05] opacity-0 group-hover:animate-ping" />
+                <span>Marketing</span>
+                <ChevronDown
+                  className={cn(
+                    'w-3.5 h-3.5 transition-transform duration-200',
+                    activeMegaMenu === 'marketing' && 'rotate-180 text-[#19E6C3]'
+                  )}
+                  aria-hidden="true"
+                />
               </Link>
-            </MagneticButton>
+            </div>
+
+            {/* Technology Mega Menu Trigger */}
+            <div
+              onMouseEnter={() => openMegaMenu('technology')}
+              className="relative flex items-center"
+            >
+              <Link
+                href={ROUTES.technology}
+                prefetch={true}
+                onFocus={() => openMegaMenu('technology')}
+                onClick={() => setActiveMegaMenu(null)}
+                aria-expanded={activeMegaMenu === 'technology'}
+                className={cn(
+                  'inline-flex items-center gap-1.5 text-sm font-medium tracking-wide transition-colors duration-200 py-1',
+                  isActive(ROUTES.technology) || activeMegaMenu === 'technology'
+                    ? 'text-white'
+                    : 'text-white/75 hover:text-white'
+                )}
+              >
+                <span>Technology</span>
+                <ChevronDown
+                  className={cn(
+                    'w-3.5 h-3.5 transition-transform duration-200',
+                    activeMegaMenu === 'technology' && 'rotate-180 text-[#19E6C3]'
+                  )}
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+
+            <Link
+              href={ROUTES.portfolio}
+              prefetch={true}
+              onMouseEnter={scheduleCloseMegaMenu}
+              className={cn(
+                'text-sm font-medium tracking-wide transition-colors duration-200',
+                isActive(ROUTES.portfolio) ? 'text-white' : 'text-white/75 hover:text-white'
+              )}
+            >
+              Our Work
+            </Link>
+
+            <Link
+              href={ROUTES.about}
+              prefetch={true}
+              onMouseEnter={scheduleCloseMegaMenu}
+              className={cn(
+                'text-sm font-medium tracking-wide transition-colors duration-200',
+                isActive(ROUTES.about) ? 'text-white' : 'text-white/75 hover:text-white'
+              )}
+            >
+              About Us
+            </Link>
+
+            <Link
+              href={ROUTES.contact}
+              prefetch={true}
+              onMouseEnter={scheduleCloseMegaMenu}
+              className={cn(
+                'text-sm font-medium tracking-wide transition-colors duration-200',
+                isActive(ROUTES.contact) ? 'text-white' : 'text-white/75 hover:text-white'
+              )}
+            >
+              Contact
+            </Link>
           </nav>
 
-          {/* Mobile Toggle */}
-          <div className="lg:hidden flex items-center space-x-4 relative z-10">
-            <ThemeToggle />
+          {/* Right: CTA & Mobile Toggle */}
+          <div className="flex items-center gap-3">
+            <div className="hidden lg:block">
+              <GradientButton href={ROUTES.contact} size="sm">
+                Let&apos;s Talk
+              </GradientButton>
+            </div>
+
             <button
-              className="relative w-10 h-10 flex flex-col items-center justify-center space-y-1.5 focus:outline-none"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle Menu"
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              className="lg:hidden flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-white hover:bg-white/10 transition-colors cursor-pointer"
             >
-              <span
-                className={`block w-6 h-0.5 bg-black dark:bg-white transition-all duration-300 ${
-                  mobileMenuOpen ? 'rotate-45 translate-y-2' : ''
-                }`}
-              />
-              <span
-                className={`block w-6 h-0.5 bg-black dark:bg-white transition-all duration-300 ${
-                  mobileMenuOpen ? 'opacity-0' : ''
-                }`}
-              />
-              <span
-                className={`block w-6 h-0.5 bg-black dark:bg-white transition-all duration-300 ${
-                  mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
-                }`}
-              />
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
+
+        {/* Desktop Mega Menus */}
+        <div onMouseEnter={clearCloseTimeout}>
+          <DesktopMegaMenu
+            config={marketingMegaMenu}
+            isOpen={activeMegaMenu === 'marketing'}
+            onClose={() => setActiveMegaMenu(null)}
+          />
+          <DesktopMegaMenu
+            config={technologyMegaMenu}
+            isOpen={activeMegaMenu === 'technology'}
+            onClose={() => setActiveMegaMenu(null)}
+          />
+        </div>
       </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 mt-4 px-4 sm:px-6 lg:hidden"
-          >
-            <div className="glass-panel bg-white/90 dark:bg-black/90 backdrop-blur-xl rounded-2xl p-6 flex flex-col space-y-6 shadow-2xl border border-black/5 dark:border-white/10">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-lg font-medium text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <Link
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center rounded-full bg-black dark:bg-white px-6 py-3 text-sm font-medium text-white dark:text-black transition-transform hover:scale-105"
-              >
-                Book Strategy Call
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Mobile Drawer */}
+      <MobileNavigation isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
     </header>
   );
 }

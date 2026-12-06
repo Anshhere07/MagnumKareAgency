@@ -10,6 +10,7 @@ export interface ClientData {
   websiteUrl?: string;
   instagramUrl?: string;
   isComingSoon?: boolean;
+  imageUrl?: string;
 }
 
 export const clientsData: ClientData[] = [
@@ -28,6 +29,7 @@ export const clientsData: ClientData[] = [
     services: ['Website', 'Social Media', 'SEO'],
     websiteUrl: 'https://www.satyanandhospital.co.in/',
     instagramUrl: 'https://www.instagram.com/satyanandhospitalpvt.ltd/',
+    imageUrl: '/images/clients/satyanand-hospital.png',
   },
   {
     id: 'jagmohan-lal-hospital',
@@ -45,6 +47,7 @@ export const clientsData: ClientData[] = [
     websiteUrl: 'https://jagmohanlalhospital.in/',
     instagramUrl: 'https://www.instagram.com/jagmohanlalhospital/',
     isComingSoon: true,
+    imageUrl: '/images/clients/jagmohan-hospital.png',
   },
   {
     id: 'varnika-healthcare',
@@ -61,6 +64,7 @@ export const clientsData: ClientData[] = [
     services: ['Website', 'Social Media', 'SEO'],
     websiteUrl: 'https://drushachandraderma.com/',
     instagramUrl: 'https://www.instagram.com/dr_usha_chandra_dermatologist/',
+    imageUrl: '/images/clients/varnika-healthcare.png',
   },
   {
     id: 'neeraj-chest-care',
@@ -76,6 +80,7 @@ export const clientsData: ClientData[] = [
     color: 'from-accent-cyan/20 to-accent-violet/5',
     services: ['Social Media'],
     instagramUrl: 'https://www.instagram.com/chestphysician.spn/',
+    imageUrl: '/images/clients/neeraj-instagram.png',
   },
   {
     id: 'jain-hospital',
@@ -91,6 +96,7 @@ export const clientsData: ClientData[] = [
     color: 'from-accent-blue/20 to-primary/5',
     services: ['Website', 'Social Media', 'SEO'],
     websiteUrl: 'https://jainhospitalspn.in/',
+    imageUrl: '/images/clients/jain-hospital.png',
   },
   {
     id: 'umeed-ivf',
@@ -106,6 +112,7 @@ export const clientsData: ClientData[] = [
     color: 'from-accent-violet/20 to-accent-blue/5',
     services: ['Social Media'],
     instagramUrl: 'https://www.instagram.com/umeedivf/',
+    imageUrl: '/images/clients/umeed-instagram.png',
   },
   {
     id: 'firstcry-intellitots',
@@ -121,6 +128,7 @@ export const clientsData: ClientData[] = [
     color: 'from-primary/20 to-accent-violet/5',
     services: ['Social Media'],
     instagramUrl: 'https://www.instagram.com/firstcryintellitotsawasvikas/',
+    imageUrl: '/images/clients/firstcry-instagram.png',
   },
   {
     id: 'makoons-preschool',
@@ -136,6 +144,7 @@ export const clientsData: ClientData[] = [
     color: 'from-accent-cyan/20 to-primary/5',
     services: ['Social Media'],
     instagramUrl: 'https://www.instagram.com/shahjahanpur_makoons_/',
+    imageUrl: '/images/clients/makoons-preschool.png',
   },
   {
     id: 'neuromat',
@@ -166,5 +175,6 @@ export const clientsData: ClientData[] = [
     color: 'from-accent-violet/20 to-accent-cyan/5',
     services: ['Social Media', 'Website', 'SEO'],
     websiteUrl: 'https://vardanhospital.net/',
+    imageUrl: '/images/clients/vardan-hospital.png',
   }
 ];

@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls, MeshDistortMaterial, Float, ContactShadows } from '@react-three/drei';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { OrbitControls, MeshDistortMaterial, ContactShadows } from '@react-three/drei';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as THREE from 'three';
 
@@ -172,12 +172,10 @@ function MarketingMesh({ active, onClick, hover, setHover }: { active: boolean; 
 
 // Camera dynamic controller based on active mesh
 function SceneController({ activeCategory }: { activeCategory: 'software' | 'marketing' | null }) {
-  const { camera } = useThree();
-  
-  useFrame(() => {
+  useFrame((state) => {
     // Smooth camera interpolation
     let targetZ = 7;
-    let targetY = 0;
+    const targetY = 0;
     let targetX = 0;
 
     if (activeCategory === 'software') {
@@ -188,9 +186,9 @@ function SceneController({ activeCategory }: { activeCategory: 'software' | 'mar
       targetX = 2.5;  // Zoom into right mesh position
     }
 
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.08);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.08);
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, 0.08);
+    state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetZ, 0.08);
+    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetY, 0.08);
+    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetX, 0.08);
   });
 
   return null;

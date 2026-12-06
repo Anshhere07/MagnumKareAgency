@@ -41,7 +41,7 @@ export function Testimonials() {
         >
           <div>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4">
-              Don't just take <br />
+              Don&apos;t just take <br />
               <span className="text-gradient">our word for it.</span>
             </h2>
           </div>
@@ -76,7 +76,7 @@ export function Testimonials() {
                 
                 <div>
                   <p className="text-base sm:text-xl md:text-2xl font-medium text-white mb-4 sm:mb-6 leading-relaxed">
-                    "{t.quote}"
+                    &ldquo;{t.quote}&rdquo;
                   </p>
                   <div className="flex items-center space-x-4">
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 border border-white/20" />

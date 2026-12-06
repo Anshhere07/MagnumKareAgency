@@ -1,81 +1,152 @@
 import Link from 'next/link';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { ArrowUpRight } from 'lucide-react';
+import { Logo } from '@/components/ui/Logo';
+import { PrefetchLink } from '@/components/ui/PrefetchLink';
+import { footerNavigation } from '@/config/navigation';
+import { ROUTES } from '@/config/routes';
+import { siteConfig } from '@/config/site';
 
 export function Footer() {
   return (
-    <footer className="relative bg-[#050505] pt-32 pb-12 overflow-hidden border-t border-white/5">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-24">
-          <div className="lg:col-span-1">
-            <Link href="/" className="text-3xl font-bold tracking-tighter mb-6 block">
-              Magnum<span className="text-gradient">Kare</span>
+    <footer className="relative bg-[#08091B] border-t border-white/10 pt-20 pb-12 overflow-hidden">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-16 border-b border-white/10">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link
+              href={ROUTES.home}
+              className="inline-flex items-center gap-3 text-2xl font-bold tracking-tight text-white"
+            >
+              <Logo className="w-9 h-9" />
+              <span>
+                Magnum<span className="text-brand-gradient">Kare</span>
+              </span>
             </Link>
-            <p className="text-white/60 text-lg mb-8 max-w-sm">
-              Your one-stop digital agency for smart and effective digital solutions.
+            <p className="text-sm text-[#A8AEC5] leading-relaxed max-w-sm">
+              {siteConfig.legalName} — {siteConfig.tagline} for hospitals, clinics, doctors, diagnostic centres, and healthcare businesses.
             </p>
-            <div className="flex space-x-4">
-              <MagneticButton>
-                <a href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-white/30 transition-all">
-                  X
-                </a>
-              </MagneticButton>
-              <MagneticButton>
-                <a href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-white/30 transition-all">
-                  In
-                </a>
-              </MagneticButton>
-              <MagneticButton>
-                <a href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-white/30 transition-all">
-                  Ig
-                </a>
-              </MagneticButton>
+            <div className="space-y-3 pt-2 text-xs text-[#A8AEC5]">
+              {siteConfig.offices.map((office) => (
+                <div key={office.name}>
+                  <div className="font-semibold text-white">{office.name}</div>
+                  <div>
+                    {office.addressLine1}, {office.addressLine2}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div>
-            <h4 className="text-white font-semibold mb-6">Services</h4>
-            <ul className="space-y-4 text-white/60">
-              <li><Link href="#software" className="hover:text-white transition-colors">Clinic & Pharmacy Software</Link></li>
-              <li><Link href="#marketing" className="hover:text-white transition-colors">Medical SEO & Patient Acquisition</Link></li>
-              <li><Link href="/services" className="hover:text-white transition-colors">Healthcare Digital Services</Link></li>
+          {/* Marketing Division */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C084FC] mb-5">
+              Marketing
+            </h4>
+            <ul className="space-y-3 text-sm text-[#A8AEC5]">
+              {footerNavigation.marketing.map((item) => (
+                <li key={item.href}>
+                  <PrefetchLink href={item.href} className="hover:text-white transition-colors">
+                    {item.label}
+                  </PrefetchLink>
+                </li>
+              ))}
+              <li>
+                <PrefetchLink
+                  href={ROUTES.marketing}
+                  className="text-xs font-semibold text-white hover:text-[#19E6C3] transition-colors"
+                >
+                  All Marketing Services →
+                </PrefetchLink>
+              </li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-white font-semibold mb-6">Address</h4>
-            <ul className="space-y-4 text-white/60 text-sm">
+          {/* Technology Division */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#19E6C3] mb-5">
+              Technology
+            </h4>
+            <ul className="space-y-3 text-sm text-[#A8AEC5]">
+              {footerNavigation.technology.map((item) => (
+                <li key={item.href}>
+                  <PrefetchLink href={item.href} className="hover:text-white transition-colors">
+                    {item.label}
+                  </PrefetchLink>
+                </li>
+              ))}
               <li>
-                <span className="block text-white mb-1 font-medium">Shahjahanpur Office</span>
-                Sector 1, Avas Vikas, Shahjahanpur<br />Uttar Pradesh 242001
-              </li>
-              <li>
-                <span className="block text-white mb-1 mt-4 font-medium">Bengaluru Office</span>
-                Electronics City Phase 1,<br />Bengaluru, Karnataka 560100
+                <PrefetchLink
+                  href={ROUTES.technology}
+                  className="text-xs font-semibold text-white hover:text-[#19E6C3] transition-colors"
+                >
+                  All Technology Services →
+                </PrefetchLink>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-white font-semibold mb-6">Contact</h4>
-            <ul className="space-y-4 text-white/60 text-sm">
-              <li>
-                <a href="mailto:vivek@magnumkare.com" className="hover:text-white transition-colors block">vivek@magnumkare.com</a>
-                <a href="callto:+918707665217" className="hover:text-white transition-colors block mt-1">+91 87076 65217</a>
-              </li>
-              <li className="pt-2">
-                <a href="mailto:aditya@magnumkare.in" className="hover:text-white transition-colors block">aditya@magnumkare.in</a>
-                <a href="callto:+917834881186" className="hover:text-white transition-colors block mt-1">+91 78348 81186</a>
+          {/* Company */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-white mb-5">
+              Company
+            </h4>
+            <ul className="space-y-3 text-sm text-[#A8AEC5]">
+              {footerNavigation.company.map((item) => (
+                <li key={item.href}>
+                  <PrefetchLink href={item.href} className="hover:text-white transition-colors">
+                    {item.label}
+                  </PrefetchLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-white mb-5">
+              Contact
+            </h4>
+            <ul className="space-y-4 text-sm text-[#A8AEC5]">
+              {siteConfig.contacts.map((contact) => (
+                <li key={contact.email} className="space-y-1">
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="block text-white hover:text-[#19E6C3] transition-colors break-all"
+                  >
+                    {contact.email}
+                  </a>
+                  <a
+                    href={contact.phoneHref}
+                    className="block text-xs text-[#A8AEC5] hover:text-white transition-colors"
+                  >
+                    {contact.phoneDisplay}
+                  </a>
+                </li>
+              ))}
+              <li className="pt-1">
+                <a
+                  href={siteConfig.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white hover:border-[#397BFF] transition-colors"
+                >
+                  LinkedIn
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/10 text-white/40 text-sm">
-          <p>© {new Date().getFullYear()} MagnumKare. All rights reserved.</p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
+        {/* Bottom Legal Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A8AEC5]">
+          <p>
+            © {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center gap-6">
+            {footerNavigation.legal.map((item) => (
+              <PrefetchLink key={item.href} href={item.href} className="hover:text-white transition-colors">
+                {item.label}
+              </PrefetchLink>
+            ))}
           </div>
         </div>
       </div>

@@ -1,57 +1,58 @@
-'use client';
-
-import { motion } from 'framer-motion';
-
-const brands = [
-  { name: 'Stripe', logo: 'S' },
-  { name: 'Linear', logo: 'L' },
-  { name: 'Vercel', logo: 'V' },
-  { name: 'Supabase', logo: 'Sb' },
-  { name: 'Raycast', logo: 'R' },
-  { name: 'Arc', logo: 'A' },
-  { name: 'Framer', logo: 'F' },
-  { name: 'OpenAI', logo: 'O' },
-];
+import { Building2 } from 'lucide-react';
+import { SectionContainer } from '@/components/layout/SectionContainer';
+import { PrefetchLink } from '@/components/ui/PrefetchLink';
+import { FadeUp, StaggerContainer } from '@/components/animations/ScrollReveal';
+import { clientsData } from '@/data/clients';
 
 export function TrustedBy() {
+  const healthcareClients = clientsData.filter(
+    (c) =>
+      !c.category.toLowerCase().includes('education') &&
+      !c.category.toLowerCase().includes('preschool')
+  );
+
   return (
-    <section className="py-20 border-y border-white/5 bg-[#050505] overflow-hidden relative">
-      {/* Edge Gradients for smooth fade */}
-      <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#050505] to-transparent z-10" />
-      <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#050505] to-transparent z-10" />
+    <SectionContainer
+      id="trusted-by"
+      maxWidth="xl"
+      surface="secondary"
+      padding="sm"
+      className="border-y border-white/10"
+    >
+      <div className="flex flex-col gap-8">
+        <FadeUp y={16} duration={0.6} className="text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A8AEC5]">
+            Trusted by Hospitals, Clinics &amp; Healthcare Providers
+          </p>
+        </FadeUp>
 
-      <div className="container mx-auto px-6 mb-10">
-        <h3 className="text-center text-sm font-medium text-white/40 uppercase tracking-[0.2em]">
-          Trusted by innovative teams worldwide
-        </h3>
-      </div>
-
-      <div className="flex w-full overflow-hidden">
-        <motion.div
-          animate={{ x: ['0%', '-50%'] }}
-          transition={{
-            duration: 30,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-          className="flex flex-nowrap items-center space-x-16 px-8 min-w-max"
+        <StaggerContainer
+          stagger={0.06}
+          y={18}
+          duration={0.55}
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"
         >
-          {/* Double the array to create seamless loop */}
-          {[...brands, ...brands, ...brands].map((brand, i) => (
-            <div
-              key={`${brand.name}-${i}`}
-              className="flex items-center space-x-3 group cursor-pointer"
+          {healthcareClients.map((client) => (
+            <PrefetchLink
+              key={client.id}
+              href={`/portfolio/${client.slug}`}
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#08091B]/65 px-4 py-3.5 transition-colors hover:border-white/25"
             >
-              <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xl font-bold text-white/40 group-hover:text-white group-hover:border-white/30 group-hover:bg-white/10 transition-all duration-500 filter grayscale group-hover:grayscale-0">
-                {brand.logo}
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#10132B] text-[#19E6C3]">
+                <Building2 className="w-4 h-4" aria-hidden="true" />
               </div>
-              <span className="text-xl font-semibold text-white/40 group-hover:text-white transition-colors duration-500">
-                {brand.name}
-              </span>
-            </div>
+              <div className="min-w-0">
+                <div className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                  {client.name}
+                </div>
+                <div className="text-[11px] text-[#A8AEC5] truncate">
+                  {client.category}
+                </div>
+              </div>
+            </PrefetchLink>
           ))}
-        </motion.div>
+        </StaggerContainer>
       </div>
-    </section>
+    </SectionContainer>
   );
 }

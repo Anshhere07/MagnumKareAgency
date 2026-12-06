@@ -1,8 +1,8 @@
 import { clientsData } from '@/data/clients';
 import { notFound } from 'next/navigation';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
+import Image from 'next/image';
 import { ArrowLeft, Globe, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { ImageReveal, SectionReveal } from '@/components/animations/ScrollReveal';
 import Link from 'next/link';
 import { Metadata } from 'next';
 
@@ -37,7 +37,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       type: 'website',
       images: [
         {
-          url: '/client-image.png',
+          url: '/images/clients/client-image.png',
           width: 1200,
           height: 630,
           alt: `${client.name} Case Study`
@@ -48,7 +48,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       card: 'summary_large_image',
       title,
       description,
-      images: ['/client-image.png']
+      images: ['/images/clients/client-image.png']
     }
   };
 }
@@ -91,7 +91,7 @@ export default async function ClientPage(props: { params: Promise<{ slug: string
     "@type": "TechArticle",
     "headline": `${client.name} Digital Transformation Case Study`,
     "description": client.description,
-    "image": "https://www.magnumkare.in/client-image.png",
+    "image": "https://www.magnumkare.in/images/clients/client-image.png",
     "author": {
       "@type": "Organization",
       "name": "MagnumKare",
@@ -102,7 +102,7 @@ export default async function ClientPage(props: { params: Promise<{ slug: string
       "name": "MagnumKare",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.magnumkare.in/hero-image.png"
+        "url": "https://www.magnumkare.in/images/hero/hero-image.png"
       }
     },
     "about": {
@@ -130,7 +130,6 @@ export default async function ClientPage(props: { params: Promise<{ slug: string
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudySchema) }}
       />
-      <Navbar />
       
       {/* Dynamic Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -147,68 +146,70 @@ export default async function ClientPage(props: { params: Promise<{ slug: string
           </Link>
 
           <div className="max-w-4xl">
-            {client.isComingSoon && (
-              <div className="inline-block px-4 py-1.5 rounded-full bg-white/10 text-white border border-white/20 text-sm font-medium mb-6">
-                Project Coming Soon
-              </div>
-            )}
-            
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8 leading-tight">
-              {client.name}
-            </h1>
-
-            <div className="flex flex-wrap gap-3 mb-12">
-              {client.services.map((service, i) => (
-                <span key={i} className="inline-flex items-center px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white/80 font-medium">
-                  <CheckCircle2 className="w-4 h-4 mr-2 text-accent-cyan" />
-                  {service}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 mb-20">
-              {client.websiteUrl && (
-                <a 
-                  href={client.websiteUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white text-black font-bold hover:scale-105 transition-transform"
-                >
-                  <Globe className="w-5 h-5 mr-2" />
-                  Visit Website
-                </a>
+            <SectionReveal y={20} duration={0.68} stagger={0.1}>
+              {client.isComingSoon && (
+                <div className="inline-block px-4 py-1.5 rounded-full bg-white/10 text-white border border-white/20 text-sm font-medium mb-6">
+                  Project Coming Soon
+                </div>
               )}
               
-              {client.instagramUrl && (
-                <a 
-                  href={client.instagramUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/20 text-white font-bold hover:bg-white/5 transition-colors"
-                >
-                  <ExternalLink className="w-5 h-5 mr-2" />
-                  View Instagram
-                </a>
-              )}
-            </div>
+              <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8 leading-tight">
+                {client.name}
+              </h1>
 
-            <div className="w-full aspect-[4/3] md:aspect-video rounded-3xl glass-panel border border-white/10 overflow-hidden relative group p-2">
+              <div className="flex flex-wrap gap-3 mb-12">
+                {client.services.map((service, i) => (
+                  <span key={i} className="inline-flex items-center px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white/80 font-medium">
+                    <CheckCircle2 className="w-4 h-4 mr-2 text-accent-cyan" />
+                    {service}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 mb-20">
+                {client.websiteUrl && (
+                  <a 
+                    href={client.websiteUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white text-black font-bold hover:scale-105 transition-transform"
+                  >
+                    <Globe className="w-5 h-5 mr-2" />
+                    Visit Website
+                  </a>
+                )}
+                
+                {client.instagramUrl && (
+                  <a 
+                    href={client.instagramUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/20 text-white font-bold hover:bg-white/5 transition-colors"
+                  >
+                    <ExternalLink className="w-5 h-5 mr-2" />
+                    View Instagram
+                  </a>
+                )}
+              </div>
+            </SectionReveal>
+
+            <ImageReveal delay={0.12} duration={0.8} className="w-full aspect-[4/3] md:aspect-video rounded-3xl glass-panel border border-white/10 overflow-hidden relative group p-2">
               <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                <img 
-                  src="/client-image.png" 
+                <Image
+                  src={client.imageUrl || '/images/clients/client-image.png'}
                   alt={`${client.name} Project Showcase`}
-                  className="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 896px"
+                  className="object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent z-10" />
                 <div className="absolute inset-0 bg-accent-cyan/10 mix-blend-overlay z-10" />
               </div>
-            </div>
+            </ImageReveal>
           </div>
           
         </div>
       </div>
-      
-      <Footer />
     </main>
   );
 }

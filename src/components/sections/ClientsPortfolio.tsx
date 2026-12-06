@@ -113,7 +113,7 @@ export function ClientsPortfolio() {
           )}
           {searchQuery && (
             <span className="bg-white/5 border border-white/10 text-white/80 px-2.5 py-1 rounded-lg">
-              Query: "{searchQuery}"
+              Query: &quot;{searchQuery}&quot;
             </span>
           )}
           <span className="ml-auto text-accent-cyan font-bold">

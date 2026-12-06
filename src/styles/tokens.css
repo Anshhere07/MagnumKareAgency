@@ -1,0 +1,118 @@
+/* ==========================================================================
+   MagnumKare HealthTech Agency — Centralized Design System Tokens
+   ========================================================================== */
+
+:root {
+  /* Core Backgrounds */
+  --bg-primary: #08091B;
+  --bg-secondary: #10132B;
+  --bg-elevated: #161A3A;
+  --bg-glass: rgba(16, 19, 43, 0.78);
+  --bg-glass-strong: rgba(8, 9, 27, 0.96);
+
+  /* Brand Palette */
+  --brand-purple: #8B20FF;
+  --brand-blue: #397BFF;
+  --brand-cyan: #19E6C3;
+
+  /* Text Hierarchy */
+  --text-primary: #FFFFFF;
+  --text-secondary: #A8AEC5;
+  --text-muted: #737B99;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-accent-cyan: rgba(25, 230, 195, 0.35);
+  --border-accent-purple: rgba(139, 32, 255, 0.35);
+
+  /* Gradients (Purple -> Electric Blue -> Cyan) */
+  --gradient-brand: linear-gradient(135deg, #8B20FF 0%, #397BFF 50%, #19E6C3 100%);
+  --gradient-brand-horizontal: linear-gradient(90deg, #8B20FF 0%, #397BFF 50%, #19E6C3 100%);
+  --gradient-surface-glow: radial-gradient(
+    circle at 50% 0%,
+    rgba(57, 123, 255, 0.14) 0%,
+    rgba(139, 32, 255, 0.06) 45%,
+    transparent 75%
+  );
+
+  /* Typography Scale */
+  --text-hero: clamp(2.5rem, 6vw, 5.25rem);
+  --text-h1: clamp(2.25rem, 4.5vw, 4rem);
+  --text-h2: clamp(1.875rem, 3.5vw, 3rem);
+  --text-h3: clamp(1.375rem, 2vw, 1.75rem);
+
+  /* Container Widths */
+  --container-sm: 768px;
+  --container-md: 1024px;
+  --container-lg: 1200px;
+  --container-xl: 1320px;
+
+  /* Border Radiuses */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-pill: 9999px;
+
+  /* Button Tokens */
+  --btn-height-sm: 2.5rem;
+  --btn-height-md: 2.875rem;
+  --btn-height-lg: 3.375rem;
+  --btn-shadow-primary: 0 10px 30px -10px rgba(57, 123, 255, 0.55);
+
+  /* Spacing System */
+  --space-section-sm: 4rem;
+  --space-section-md: 5.5rem;
+  --space-section-lg: 7.5rem;
+}
+
+/* Brand Gradient Utilities */
+.bg-brand-gradient {
+  background-image: var(--gradient-brand);
+  transition: filter 0.2s ease;
+}
+
+.bg-brand-gradient-horizontal {
+  background-image: var(--gradient-brand-horizontal);
+}
+
+.text-brand-gradient {
+  background: var(--gradient-brand-horizontal);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.surface-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.surface-glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.45);
+}
+
+.surface-glass-strong {
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-medium);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+}
+
+/* Reduced Motion Global Safeguard */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

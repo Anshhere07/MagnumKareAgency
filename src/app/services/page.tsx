@@ -1,7 +1,12 @@
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
 import { ContactForm } from '@/components/sections/ContactForm';
-import { CheckCircle2, ShieldAlert, Cpu, HeartPulse, Sparkles, TrendingUp, Search, Award } from 'lucide-react';
+import {
+  FadeUp,
+  SectionReveal,
+  SlideFromLeft,
+  SlideFromRight,
+  StaggerContainer,
+} from '@/components/animations/ScrollReveal';
+import { CheckCircle2, ShieldAlert, Cpu, HeartPulse, TrendingUp, Award } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -40,8 +45,6 @@ export default function ServicesPage() {
 
   return (
     <main className="min-h-screen bg-background relative selection:bg-accent-violet/30 overflow-hidden">
-      <Navbar />
-
       {/* Background depth glows */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-accent-cyan/5 rounded-full mix-blend-screen filter blur-[150px]" />
@@ -52,7 +55,7 @@ export default function ServicesPage() {
       <div className="relative z-10 pt-40 pb-20 container mx-auto px-6 max-w-6xl">
         
         {/* Header Block */}
-        <div className="text-center mb-24">
+        <SectionReveal y={22} duration={0.7} stagger={0.1} className="text-center mb-24">
           <div className="inline-flex items-center space-x-2 bg-white/5 border border-white/10 rounded-full px-5 py-2 mb-8 backdrop-blur-md">
             <span className="flex h-2 w-2 rounded-full bg-accent-cyan animate-pulse" />
             <span className="text-xs font-bold text-accent-cyan uppercase tracking-[0.2em] font-sans">Full Service Grid</span>
@@ -64,11 +67,11 @@ export default function ServicesPage() {
           <p className="max-w-2xl mx-auto text-white/50 text-base md:text-lg font-sans font-medium">
             Discover our high-end clinical software systems and specialized medical patient acquisition solutions engineered exclusively for healthcare providers.
           </p>
-        </div>
+        </SectionReveal>
 
-        {/* Division 1: Tech Products */}
+        {/* Division 1: Tech Products (Unequal Split 7:5) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-32 border-b border-white/5 pb-24">
-          <div className="lg:col-span-7 space-y-6">
+          <SlideFromLeft distance={38} duration={0.8} className="lg:col-span-7 space-y-6">
             <div className="w-12 h-12 rounded-xl bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center text-accent-cyan">
               <HeartPulse className="w-6 h-6" />
             </div>
@@ -86,9 +89,9 @@ export default function ServicesPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </SlideFromLeft>
           
-          <div className="lg:col-span-5">
+          <SlideFromRight distance={24} duration={0.64} delay={0.14} className="lg:col-span-5">
             <div className="glass-panel border border-white/5 rounded-3xl p-8 flex flex-col justify-between aspect-[4/3] relative overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-tr from-accent-cyan/10 to-transparent opacity-30" />
               <span className="text-[10px] font-bold text-accent-cyan uppercase tracking-widest font-sans">Tech Division Showcase</span>
@@ -100,12 +103,12 @@ export default function ServicesPage() {
               </div>
               <div className="h-2 w-24 bg-accent-cyan rounded-full mt-6" />
             </div>
-          </div>
+          </SlideFromRight>
         </div>
 
-        {/* Division 2: Marketing Products */}
+        {/* Division 2: Marketing Products (Unequal Split 5:7) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-32 border-b border-white/5 pb-24">
-          <div className="lg:col-span-5 order-last lg:order-first">
+          <SlideFromLeft distance={24} duration={0.64} className="lg:col-span-5 order-last lg:order-first">
             <div className="glass-panel border border-white/5 rounded-3xl p-8 flex flex-col justify-between aspect-[4/3] relative overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-tr from-accent-violet/10 to-transparent opacity-30" />
               <span className="text-[10px] font-bold text-accent-violet uppercase tracking-widest font-sans">Growth Division Showcase</span>
@@ -117,9 +120,9 @@ export default function ServicesPage() {
               </div>
               <div className="h-2 w-24 bg-accent-violet rounded-full mt-6" />
             </div>
-          </div>
+          </SlideFromLeft>
 
-          <div className="lg:col-span-7 space-y-6">
+          <SlideFromRight distance={38} duration={0.8} delay={0.14} className="lg:col-span-7 space-y-6">
             <div className="w-12 h-12 rounded-xl bg-accent-violet/10 border border-accent-violet/20 flex items-center justify-center text-accent-violet">
               <TrendingUp className="w-6 h-6" />
             </div>
@@ -137,16 +140,16 @@ export default function ServicesPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </SlideFromRight>
         </div>
 
         {/* HIPAA & Security Pillars */}
         <div className="mb-24">
-          <div className="text-center mb-16">
+          <FadeUp y={20} duration={0.65} className="text-center mb-16">
             <h2 className="text-2xl sm:text-3xl font-nevera font-bold text-white">Clinical Compliance & Safety</h2>
             <p className="text-white/40 text-sm font-sans mt-2">Certified platforms protecting patient privacy and clinician integrity.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          </FadeUp>
+          <StaggerContainer stagger={0.08} y={22} duration={0.6} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {complianceStandards.map((item, idx) => {
               const Icon = item.icon;
               return (
@@ -161,13 +164,12 @@ export default function ServicesPage() {
                 </div>
               );
             })}
-          </div>
+          </StaggerContainer>
         </div>
 
       </div>
 
       <ContactForm />
-      <Footer />
     </main>
   );
 }

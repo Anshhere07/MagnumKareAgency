@@ -1,8 +1,11 @@
 import { servicesData } from '@/data/services';
 import { notFound } from 'next/navigation';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
+import Image from 'next/image';
 import { Faq } from '@/components/sections/Faq';
+import {
+  ImageReveal,
+  SlideFromLeft,
+} from '@/components/animations/ScrollReveal';
 import { ArrowLeft, CheckCircle2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -33,7 +36,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       url: `https://www.magnumkare.in/services/${service.slug}`,
       images: [
         {
-          url: '/service-image.png',
+          url: '/images/services/service-image.png',
           width: 1200,
           height: 630,
           alt: `${service.title} Services`
@@ -103,7 +106,6 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
-      <Navbar />
       
       {/* Dynamic Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -121,8 +123,8 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
             
-            {/* Left Content Column */}
-            <div>
+            {/* Left Content Column (50:50 Split Left) */}
+            <SlideFromLeft distance={34} duration={0.76}>
               <div className="w-20 h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-tr from-accent-cyan/20 to-transparent opacity-50" />
                 <Icon className="w-10 h-10 text-white relative z-10" />
@@ -155,22 +157,24 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
                 Discuss Your Project
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
-            </div>
+            </SlideFromLeft>
             
-            {/* Right Visual Column */}
-            <div className="hidden lg:flex items-center justify-center">
+            {/* Right Visual Column (50:50 Split Right) */}
+            <ImageReveal direction="right" delay={0.12} duration={0.8} className="hidden lg:flex items-center justify-center">
               <div className="w-full aspect-[4/5] rounded-[2rem] glass-panel border border-white/10 overflow-hidden relative group p-2">
                 <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                  <img 
-                    src="/service-image.png" 
+                  <Image
+                    src="/images/services/service-image.png"
                     alt={service.title}
-                    className="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    className="object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent z-10" />
                   <div className="absolute inset-0 bg-accent-cyan/10 mix-blend-overlay z-10" />
                 </div>
               </div>
-            </div>
+            </ImageReveal>
             
           </div>
         </div>
@@ -182,8 +186,6 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
           title={`FAQs about ${service.title}`} 
         />
       )}
-      
-      <Footer />
     </main>
   );
 }

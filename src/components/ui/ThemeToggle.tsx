@@ -2,14 +2,14 @@
 
 import { useTheme } from 'next-themes';
 import { Sun, Moon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
+
+const subscribeNoop = () => () => {};
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
 
   if (!mounted) return <div className="w-10 h-10" />;
 
@@ -23,7 +23,7 @@ export function ThemeToggle() {
         initial={false}
         animate={{
           rotate: theme === 'dark' ? 0 : 180,
-          scale: theme === 'dark' ? 1 : 0
+          scale: theme === 'dark' ? 1 : 0,
         }}
         transition={{ duration: 0.3 }}
         className="absolute"
@@ -34,7 +34,7 @@ export function ThemeToggle() {
         initial={false}
         animate={{
           rotate: theme === 'dark' ? -180 : 0,
-          scale: theme === 'dark' ? 0 : 1
+          scale: theme === 'dark' ? 0 : 1,
         }}
         transition={{ duration: 0.3 }}
         className="absolute"

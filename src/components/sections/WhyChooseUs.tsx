@@ -93,7 +93,7 @@ export function WhyChooseUs() {
               <ShieldCheck className="w-8 h-8 text-primary mb-6" />
               <h3 className="text-xl font-bold text-white mb-3">Proven Results</h3>
               <p className="text-white/60 text-sm">
-                Whether it's boosting your online presence or building a feature-rich app, we deliver the best services to suit your needs.
+                Whether it&apos;s boosting your online presence or building a feature-rich app, we deliver the best services to suit your needs.
               </p>
             </div>
           </motion.div>
